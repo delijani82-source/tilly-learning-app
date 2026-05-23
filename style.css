@@ -1,0 +1,1044 @@
+/* ===================================================
+   LEO'S LEARNING WORLD — Minecraft Theme CSS
+   =================================================== */
+
+/* ---------- FONTS & RESET ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --grass:    #5D8A3C;
+  --grass-dark: #4a6e2f;
+  --dirt:     #8B6914;
+  --dirt-dark:#6e530f;
+  --stone:    #828282;
+  --stone-dark: #5a5a5a;
+  --stone-light: #9e9e9e;
+  --diamond:  #4FC3F7;
+  --diamond-dark: #0288D1;
+  --gold:     #FFD700;
+  --gold-dark:#e6b800;
+  --creeper:  #4CAF50;
+  --red-mc:   #c0392b;
+  --red-dark: #96281b;
+  --bg:       #1a1a2e;
+  --bg2:      #16213e;
+  --panel:    #2d2d2d;
+  --panel-border: #555;
+  --text:     #f0f0f0;
+  --text-dim: #aaa;
+  --xp-green: #80ff00;
+  --xp-bg:    #1d3300;
+  --pixel-border: 3px;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  overflow-x: hidden;
+  /* Subtle dark stone texture with CSS */
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 31px,
+      rgba(0,0,0,0.08) 31px,
+      rgba(0,0,0,0.08) 32px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 31px,
+      rgba(0,0,0,0.08) 31px,
+      rgba(0,0,0,0.08) 32px
+    );
+}
+
+/* ---------- SCREENS ---------- */
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  animation: screenIn 0.2s ease-out;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- MC PANEL (inventory-slot style) ---------- */
+.mc-panel {
+  background: var(--panel);
+  /* Chunky pixel border using box-shadow: top-left dark, bottom-right light */
+  border: 3px solid #000;
+  box-shadow:
+    inset 3px 3px 0 0 rgba(255,255,255,0.25),
+    inset -3px -3px 0 0 rgba(0,0,0,0.5),
+    4px 4px 0 0 rgba(0,0,0,0.6);
+  padding: 20px;
+}
+
+/* ---------- MC BUTTONS ---------- */
+.mc-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  border: 3px solid #000;
+  padding: 10px 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: filter 0.05s, transform 0.05s;
+  user-select: none;
+  line-height: 1.4;
+  text-decoration: none;
+  min-height: 48px;
+  position: relative;
+}
+
+.mc-btn:active {
+  filter: brightness(0.85);
+  transform: translateY(2px);
+}
+
+.mc-btn-green {
+  background: var(--grass);
+  color: #fff;
+  box-shadow:
+    inset 3px 3px 0 0 rgba(255,255,255,0.3),
+    inset -3px -3px 0 0 rgba(0,0,0,0.4),
+    3px 3px 0 0 var(--grass-dark);
+}
+.mc-btn-green:hover { background: #6fa348; }
+
+.mc-btn-blue {
+  background: var(--diamond-dark);
+  color: #fff;
+  box-shadow:
+    inset 3px 3px 0 0 rgba(255,255,255,0.3),
+    inset -3px -3px 0 0 rgba(0,0,0,0.4),
+    3px 3px 0 0 #01579B;
+}
+.mc-btn-blue:hover { background: #039be5; }
+
+.mc-btn-stone {
+  background: var(--stone);
+  color: #fff;
+  box-shadow:
+    inset 3px 3px 0 0 rgba(255,255,255,0.3),
+    inset -3px -3px 0 0 rgba(0,0,0,0.4),
+    3px 3px 0 0 var(--stone-dark);
+}
+.mc-btn-stone:hover { background: #939393; }
+
+.mc-btn-gold {
+  background: var(--gold);
+  color: #1a1a00;
+  box-shadow:
+    inset 3px 3px 0 0 rgba(255,255,255,0.4),
+    inset -3px -3px 0 0 rgba(0,0,0,0.3),
+    3px 3px 0 0 var(--gold-dark);
+}
+.mc-btn-gold:hover { background: #ffdf20; }
+
+.mc-btn-red {
+  background: var(--red-mc);
+  color: #fff;
+  box-shadow:
+    inset 3px 3px 0 0 rgba(255,255,255,0.3),
+    inset -3px -3px 0 0 rgba(0,0,0,0.4),
+    3px 3px 0 0 var(--red-dark);
+}
+.mc-btn-red:hover { background: #e74c3c; }
+
+/* ---------- MC INPUT ---------- */
+.mc-input {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  background: #111;
+  color: var(--gold);
+  border: 3px solid #000;
+  box-shadow:
+    inset 3px 3px 0 0 rgba(0,0,0,0.6),
+    inset -2px -2px 0 0 rgba(255,255,255,0.1);
+  padding: 12px 16px;
+  width: 100%;
+  outline: none;
+  min-height: 56px;
+  caret-color: var(--gold);
+}
+
+.mc-input:focus {
+  border-color: var(--diamond);
+  box-shadow:
+    inset 3px 3px 0 0 rgba(0,0,0,0.6),
+    inset -2px -2px 0 0 rgba(79,195,247,0.3),
+    0 0 0 2px rgba(79,195,247,0.4);
+}
+
+/* =============================================
+   HOME SCREEN
+   ============================================= */
+.home-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  min-height: 100vh;
+}
+
+.title-block {
+  text-align: center;
+  position: relative;
+}
+
+.pixel-title-top, .pixel-title-bot {
+  color: var(--grass);
+  font-size: 28px;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+
+.main-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(20px, 5vw, 30px);
+  color: var(--gold);
+  text-shadow:
+    3px 3px 0 var(--dirt),
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+  line-height: 1.6;
+  letter-spacing: 2px;
+  text-align: center;
+  animation: titlePulse 3s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+  0%, 100% { text-shadow: 3px 3px 0 var(--dirt), -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; }
+  50% { text-shadow: 3px 3px 0 var(--grass-dark), 0 0 20px rgba(255,215,0,0.5), -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; }
+}
+
+/* Player card */
+.player-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, #2d2d2d 0%, #1e2d1e 100%);
+}
+
+.player-avatar {
+  font-size: 52px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.player-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.player-level {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  color: var(--diamond);
+  margin-bottom: 8px;
+}
+
+.xp-bar-container {
+  width: 100%;
+}
+
+.xp-bar-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--xp-green);
+  margin-bottom: 4px;
+}
+
+.xp-bar-track {
+  width: 100%;
+  height: 16px;
+  background: var(--xp-bg);
+  border: 2px solid #000;
+  box-shadow: inset 2px 2px 0 rgba(0,0,0,0.5), 1px 1px 0 rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, #80ff00, #b3ff4d);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 8px rgba(128,255,0,0.6);
+  position: relative;
+}
+
+/* Animated shine on XP bar */
+.xp-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: xpShine 2s infinite;
+}
+
+@keyframes xpShine {
+  0%   { left: -60%; }
+  100% { left: 120%; }
+}
+
+.xp-bar-next {
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+/* Module buttons */
+.module-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+}
+
+.module-btn {
+  flex-direction: column;
+  padding: 20px 12px;
+  min-height: 110px;
+}
+
+.btn-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.btn-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+}
+
+.btn-sub {
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+.parent-btn {
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.parent-btn:hover {
+  opacity: 1;
+}
+
+/* =============================================
+   MODULE SCREENS SHARED
+   ============================================= */
+.module-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100vh;
+}
+
+.module-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.module-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(12px, 3vw, 18px);
+  color: var(--gold);
+  flex: 1;
+  text-align: center;
+}
+
+.back-btn {
+  font-size: 10px;
+  padding: 8px 12px;
+  flex-shrink: 0;
+}
+
+.session-xp {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--xp-green);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.progress-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  color: var(--text-dim);
+}
+
+.mini-xp-bar-track {
+  flex: 1;
+  height: 10px;
+  background: var(--xp-bg);
+  border: 2px solid #000;
+  overflow: hidden;
+}
+
+/* ---------- SPELLING ---------- */
+.spell-phase, .math-phase {
+  animation: screenIn 0.2s ease-out;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.spell-word-panel {
+  text-align: center;
+  padding: 32px 24px;
+}
+
+.spell-instruction, .spell-prompt {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.spell-word-big {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(28px, 8vw, 48px);
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--dirt-dark), 0 0 20px rgba(255,215,0,0.4);
+  margin: 16px 0;
+  letter-spacing: 4px;
+  animation: wordAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes wordAppear {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.spell-countdown-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.spell-countdown-label {
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  color: var(--text-dim);
+}
+
+.spell-countdown {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 22px;
+  color: var(--diamond);
+  min-width: 2ch;
+  text-align: center;
+}
+
+.spell-input-panel {
+  text-align: center;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.spell-prompt {
+  font-size: 14px;
+  color: var(--xp-green);
+}
+
+.spell-hint-area {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 8px;
+  min-height: 24px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 12px;
+  min-height: 56px;
+}
+
+/* ---------- FEEDBACK PANEL ---------- */
+.feedback-panel {
+  text-align: center;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.feedback-panel.correct {
+  background: linear-gradient(135deg, #1a3d1a, #2d2d2d);
+  border-color: var(--grass);
+  box-shadow:
+    inset 3px 3px 0 0 rgba(93,138,60,0.3),
+    inset -3px -3px 0 0 rgba(0,0,0,0.5),
+    4px 4px 0 0 rgba(0,0,0,0.6),
+    0 0 20px rgba(93,138,60,0.3);
+}
+
+.feedback-panel.wrong {
+  background: linear-gradient(135deg, #3d1a1a, #2d2d2d);
+  border-color: var(--red-mc);
+  box-shadow:
+    inset 3px 3px 0 0 rgba(192,57,43,0.3),
+    inset -3px -3px 0 0 rgba(0,0,0,0.5),
+    4px 4px 0 0 rgba(0,0,0,0.6),
+    0 0 20px rgba(192,57,43,0.3);
+}
+
+.feedback-icon {
+  font-size: 52px;
+  line-height: 1;
+  animation: iconBounce 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes iconBounce {
+  from { transform: scale(0) rotate(-20deg); }
+  to   { transform: scale(1) rotate(0deg); }
+}
+
+.feedback-message {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(12px, 3.5vw, 18px);
+  color: var(--gold);
+  line-height: 1.5;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+}
+
+.feedback-xp {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 20px;
+  color: var(--xp-green);
+  animation: xpPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes xpPop {
+  0%   { transform: scale(0.3) translateY(20px); opacity: 0; }
+  60%  { transform: scale(1.2) translateY(-5px); opacity: 1; }
+  100% { transform: scale(1)   translateY(0);    opacity: 1; }
+}
+
+.feedback-word {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(14px, 4vw, 22px);
+  color: var(--text);
+  letter-spacing: 3px;
+}
+
+/* ---------- MINI SUMMARY ---------- */
+.summary-panel {
+  text-align: center;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.summary-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  color: var(--gold);
+}
+
+.summary-stats {
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  color: var(--text);
+  line-height: 1.8;
+  text-align: left;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* =============================================
+   MATHS SCREEN
+   ============================================= */
+.math-question-panel {
+  text-align: center;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.math-instruction {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+.math-equation-big {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(22px, 6vw, 38px);
+  color: var(--diamond);
+  text-shadow: 2px 2px 0 var(--diamond-dark), 0 0 20px rgba(79,195,247,0.4);
+  letter-spacing: 4px;
+  line-height: 1.4;
+  animation: wordAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.math-input {
+  max-width: 200px;
+  text-align: center;
+  font-size: 28px;
+}
+
+/* remove number spinners */
+.math-input::-webkit-outer-spin-button,
+.math-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.math-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* =============================================
+   LEVEL UP SCREEN
+   ============================================= */
+.levelup-container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #1a3300 0%, #1a1a2e 100%);
+  overflow: hidden;
+}
+
+/* TNT explosion rings */
+.tnt-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 6px solid var(--gold);
+  opacity: 0;
+  animation: tntExpand 2s ease-out infinite;
+}
+
+.ring1 { width: 80px; height: 80px; animation-delay: 0s;    border-color: var(--gold); }
+.ring2 { width: 80px; height: 80px; animation-delay: 0.4s;  border-color: var(--xp-green); }
+.ring3 { width: 80px; height: 80px; animation-delay: 0.8s;  border-color: #ff6600; }
+
+@keyframes tntExpand {
+  0%   { transform: scale(0.5); opacity: 0.9; }
+  100% { transform: scale(10);  opacity: 0; }
+}
+
+/* Pixel particles */
+.pixel-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pixel-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  animation: particleFly 1.2s ease-out forwards;
+}
+
+@keyframes particleFly {
+  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+.levelup-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  max-width: 500px;
+  width: 100%;
+}
+
+.levelup-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(32px, 10vw, 56px);
+  color: var(--gold);
+  text-shadow:
+    4px 4px 0 var(--dirt),
+    -2px -2px 0 #000,
+    0 0 40px rgba(255,215,0,0.8);
+  line-height: 1.3;
+  animation: levelUpPulse 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes levelUpPulse {
+  from { transform: scale(1); text-shadow: 4px 4px 0 var(--dirt), -2px -2px 0 #000, 0 0 40px rgba(255,215,0,0.8); }
+  to   { transform: scale(1.05); text-shadow: 4px 4px 0 var(--dirt), -2px -2px 0 #000, 0 0 60px rgba(255,215,0,1), 0 0 100px rgba(255,215,0,0.4); }
+}
+
+.levelup-new-level {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(14px, 4vw, 22px);
+  color: var(--diamond);
+  text-shadow: 2px 2px 0 var(--diamond-dark);
+  animation: slideUp 0.5s 0.2s ease-out both;
+}
+
+.levelup-level-num {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--xp-green);
+  animation: slideUp 0.5s 0.3s ease-out both;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.levelup-art {
+  padding: 12px 20px;
+  animation: slideUp 0.5s 0.4s ease-out both;
+  background: #111;
+}
+
+.ascii-art {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(5px, 1.5vw, 8px);
+  color: var(--xp-green);
+  line-height: 1.4;
+  white-space: pre;
+  text-align: left;
+  text-shadow: 0 0 8px rgba(128,255,0,0.5);
+}
+
+.levelup-continue {
+  font-size: 13px;
+  padding: 16px 32px;
+  animation: slideUp 0.5s 0.5s ease-out both;
+}
+
+/* =============================================
+   PARENT AUTH
+   ============================================= */
+.auth-container {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+}
+
+.auth-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  color: var(--gold);
+}
+
+.auth-sub {
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  color: var(--text-dim);
+}
+
+.auth-error {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  color: var(--red-mc);
+  animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60%  { transform: translateX(-6px); }
+  40%, 80%  { transform: translateX(6px); }
+}
+
+.back-small {
+  font-size: 10px;
+  padding: 8px 14px;
+  margin-top: 8px;
+}
+
+/* =============================================
+   PARENT DASHBOARD
+   ============================================= */
+.parent-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.parent-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.parent-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.parent-card {
+  padding: 20px;
+}
+
+.span2 {
+  grid-column: span 2;
+}
+
+.card-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #444;
+  line-height: 1.5;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 18px;
+}
+
+.stat-row-col {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.stat-label {
+  font-family: 'VT323', monospace;
+  color: var(--text-dim);
+}
+
+.stat-value {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.stat-green {
+  color: var(--xp-green) !important;
+}
+
+.wrong-words-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.wrong-word-tag {
+  background: rgba(192,57,43,0.2);
+  border: 1px solid var(--red-mc);
+  padding: 2px 8px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #ff8a80;
+  border-radius: 2px;
+}
+
+.operation-breakdown {
+  margin-top: 12px;
+  border-top: 1px solid #444;
+  padding-top: 8px;
+}
+
+.op-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  padding: 3px 0;
+  color: var(--text-dim);
+}
+
+.op-row span:last-child {
+  color: var(--diamond);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+}
+
+.sessions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.session-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.05);
+  border-left: 3px solid var(--grass);
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.session-date { color: var(--text-dim); flex-shrink: 0; }
+.session-subject {
+  color: var(--diamond);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  flex-shrink: 0;
+}
+.session-score { color: var(--xp-green); flex-shrink: 0; }
+.session-xp-earned { color: var(--gold); flex-shrink: 0; }
+
+.no-sessions {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  color: var(--text-dim);
+  text-align: center;
+  padding: 16px;
+}
+
+.reset-btn {
+  align-self: center;
+  margin-top: 8px;
+  font-size: 10px;
+}
+
+/* =============================================
+   FLASH ANIMATIONS
+   ============================================= */
+@keyframes flashGreen {
+  0%, 100% { box-shadow: 4px 4px 0 0 rgba(0,0,0,0.6); }
+  50% { box-shadow: 0 0 0 8px rgba(93,138,60,0.6), 0 0 40px rgba(93,138,60,0.8); }
+}
+
+@keyframes flashRed {
+  0%, 100% { box-shadow: 4px 4px 0 0 rgba(0,0,0,0.6); }
+  50% { box-shadow: 0 0 0 8px rgba(192,57,43,0.6), 0 0 40px rgba(192,57,43,0.8); }
+}
+
+.flash-green { animation: flashGreen 0.5s ease; }
+.flash-red   { animation: flashRed 0.5s ease; }
+
+/* =============================================
+   RESPONSIVE — TABLET
+   ============================================= */
+@media (max-width: 600px) {
+  .parent-grid {
+    grid-template-columns: 1fr;
+  }
+  .span2 {
+    grid-column: span 1;
+  }
+
+  .module-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .module-btn {
+    min-height: 90px;
+  }
+
+  .spell-word-big {
+    font-size: 28px;
+  }
+
+  .math-equation-big {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 400px) {
+  .main-title {
+    font-size: 18px;
+  }
+
+  .mc-btn {
+    font-size: 9px;
+  }
+}
+
+/* =============================================
+   SCROLLBAR STYLING
+   ============================================= */
+::-webkit-scrollbar {
+  width: 8px;
+  background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--stone-dark);
+  border: 2px solid #000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--stone);
+}
