@@ -1,5 +1,5 @@
 /* =======================================================
-   LEO'S LEARNING WORLD — app.js
+   TILLY'S MAGICAL WORLD — app.js
    Full vanilla JS — no frameworks, no build tools
    ======================================================= */
 
@@ -9,95 +9,77 @@
 // CONSTANTS
 // =====================================================
 
-const STORAGE_KEY = 'leoAppData';
+const STORAGE_KEY = 'tillyAppData';
 const XP_PER_CORRECT = 10;
 const XP_PER_LEVEL = 100;
 const WORD_SHOW_SECONDS = 3;
 const WORDS_BEFORE_SUMMARY = 5;
 
 const LEVEL_TITLES = [
-  '',                    // 0 (unused)
-  'Newcomer',            // 1
-  'Wood Cutter',         // 2
-  'Stone Miner',         // 3
-  'Iron Miner',          // 4
-  'Gold Miner',          // 5
-  'Diamond Miner',       // 6
-  'Redstone Engineer',   // 7
-  'Nether Explorer',     // 8
-  'End Walker',          // 9
-  'Steve (Max Level!)',  // 10
+  '',                       // 0 (unused)
+  'Apprentice Fairy',       // 1
+  'Flower Keeper',          // 2
+  'Forest Friend',          // 3
+  'Star Collector',         // 4
+  'Moon Dancer',            // 5
+  'Rainbow Rider',          // 6
+  'Crystal Mage',           // 7
+  'Dragon Tamer',           // 8
+  'Unicorn Knight',         // 9
+  'Princess (Max Level!)',  // 10
 ];
 
 const CORRECT_MESSAGES = [
-  'NICE ONE LEO!',
-  'BRILLIANT!',
-  'CREEPER COULDN\'T STOP YOU!',
-  'EPIC!',
-  'LEGENDARY!',
-  'DIAMOND QUALITY!',
-  'MATH MASTER!',
-  'UNSTOPPABLE!',
-  'MEGA BRAIN!',
-  'THAT\'S GOLD-TIER!',
-  'CRAFTED PERFECTLY!',
-  'CREEPERS BOW DOWN!',
-  'YOU\'RE ON FIRE!',
-  'THAT ANSWER WAS DIAMOND QUALITY!',
+  'MAGICAL TILLY!',
+  'SPARKLE POWER!',
+  'YOU\'RE A PRINCESS PRODIGY!',
+  'UNICORN APPROVED!',
+  'ENCHANTING SPELLING!',
+  'PURE MAGIC TILLY!',
+  'THAT\'S ROYALLY BRILLIANT!',
+  'YOUR UNICORN IS PROUD!',
+  'WIZARD LEVEL MATHS!',
+  'THAT ANSWER WAS PURE GOLD!',
+  'YOUR UNICORN IS DANCING WITH JOY!',
+  'THAT WAS ENCHANTING WORK!',
+  'EVEN DRAGONS COULDN\'T STOP YOU!',
+  'A TRUE PRINCESS ALWAYS SHINES!',
 ];
 
 const WRONG_MESSAGES = [
-  'TRY AGAIN NEXT TIME!',
-  'DON\'T CREEP AWAY — YOU\'RE DOING GREAT!',
-  'KEEP MINING, LEO!',
-  'ALMOST! KEEP GOING!',
-  'NOT QUITE — YOU\'VE GOT THIS!',
-  'RESPAWN AND TRY AGAIN!',
+  'A TRUE PRINCESS NEVER GIVES UP!',
+  'A TRUE PRINCESS ALWAYS TRIES AGAIN!',
+  'ALMOST! YOUR MAGIC IS GROWING!',
+  'NOT QUITE — YOU\'VE GOT THIS, TILLY!',
+  'KEEP SPARKLING — YOU\'RE DOING GREAT!',
+  'EVEN DRAGONS COULDN\'T STOP YOU!',
 ];
 
 const ASCII_ART = [
-  // Creeper face
-  `  ██████████
-  ██        ██
-  ██ ██  ██ ██
-  ██        ██
-  ██  ████  ██
-  ██ ██  ██ ██
-  ██████████`,
+  // Unicorn
+  `  /\\_/\\
+ ( o.o )
+  > ^ <
+🦄 UNICORN!`,
 
-  // Diamond sword
-  `    ██
-   ████
-  ██████
-    ██
-    ██
-    ██
-    ██`,
+  // Shooting star
+  `    *
+   ***
+  *****
+ *******
+  *****
+   ***
+SHOOTING STAR!`,
 
-  // Star
-  `   ██
- ██████
-████████
- ██████
-██ ██ ██
-   ██
-   ██`,
+  // Princess crown
+  `  ♛ ♛ ♛
+ PRINCESS
+  ♛ ♛ ♛`,
 
-  // Trophy
-` ███████
- ███████
-  █████
-   ███
-  █████
- ███████`,
-
-  // Pickaxe
-`        ██
-     █████
-   ██████
-  ██  ██
- ██    ██
-██`,
+  // Magic sparkles
+  `  ✨✨✨
+  MAGIC!
+  ✨✨✨`,
 ];
 
 // =====================================================
@@ -105,18 +87,18 @@ const ASCII_ART = [
 // =====================================================
 
 const WORD_LISTS = {
-  tier1: ['cat','dog','hat','run','sun','big','red','hop','sit','men',
-          'cup','bug','fig','log','mud','pin','pot','tip','van','wet',
-          'box','fox','mix','zip','jet'],
-  tier2: ['cake','make','time','home','came','gave','name','like','bike','side',
-          'bone','tune','cute','hope','late','pale','ride','wave','fire','more',
-          'sure','note','five','wide','vine'],
-  tier3: ['night','right','light','might','fight','bright','sight','tight','chain','rain',
-          'train','plain','float','goat','road','coat','week','feet','sleep','green',
-          'book','look','took','cook','moon'],
-  tier4: ['friend','again','because','could','would','should','people','their','there','where',
-          'which','though','through','thought','enough','early','earth','eight','heard','heart',
-          'learn','often','once','only','other','every','great','group','money','build'],
+  tier1: ['bed','big','bit','bun','but','can','cap','cup','cut','did',
+          'dig','dog','dot','dug','fan','fat','fit','fun','get','got',
+          'gum','gun','gut','had','ham'],
+  tier2: ['bake','came','cape','cave','cute','daze','dime','dive','dome','dune',
+          'face','fade','fake','fame','fare','fate','file','fine','game','gate',
+          'give','hike','hole','hope','huge'],
+  tier3: ['chair','check','chest','chief','child','chill','china','chips','choir','chose',
+          'chunk','clamp','clang','clank','clash','clasp','class','clean','clear','clerk',
+          'click','cliff','climb','cling','clip'],
+  tier4: ['about','above','again','allow','angel','any','below','bring','build','class',
+          'climb','close','could','earth','eight','enjoy','every','fault','field','float',
+          'floor','found','front','fruit','ghost'],
 };
 
 function getWordListForLevel(level) {
@@ -137,7 +119,7 @@ function generateMathsQuestion(level) {
 
   let a, b, answer, opName;
 
-  if (level <= 3) {
+  if (level <= 4) {
     // Single digit only
     switch (op) {
       case '+':
@@ -153,24 +135,24 @@ function generateMathsQuestion(level) {
         b = rand(1, 5); answer = rand(1, 5); a = b * answer;
         opName = 'division'; break;
     }
-  } else if (level <= 6) {
-    // Mix single and 2-digit
+  } else if (level <= 7) {
+    // Mix of single and 2-digit (up to 50)
     switch (op) {
       case '+':
         a = rand(1, 50); b = rand(1, 50);
         answer = a + b; opName = 'addition'; break;
       case '-':
-        a = rand(50, 99); b = rand(1, 50);
+        a = rand(10, 50); b = rand(1, a);
         answer = a - b; opName = 'subtraction'; break;
       case '×':
-        a = rand(1, 10); b = rand(1, 10);
+        a = rand(1, 9); b = rand(1, 9);
         answer = a * b; opName = 'multiplication'; break;
       case '÷':
-        b = rand(1, 10); answer = rand(1, 10); a = b * answer;
+        b = rand(1, 9); answer = rand(1, 9); a = b * answer;
         opName = 'division'; break;
     }
   } else {
-    // 2-digit focus
+    // 2-digit addition/subtraction up to 99, times tables up to 10×10
     switch (op) {
       case '+':
         a = rand(10, 99); b = rand(1, 99 - a);
@@ -179,10 +161,10 @@ function generateMathsQuestion(level) {
         a = rand(20, 99); b = rand(1, a - 1);
         answer = a - b; opName = 'subtraction'; break;
       case '×':
-        a = rand(1, 12); b = rand(1, 12);
+        a = rand(1, 10); b = rand(1, 10);
         answer = a * b; opName = 'multiplication'; break;
       case '÷':
-        b = rand(1, 12); answer = rand(1, 12); a = b * answer;
+        b = rand(1, 10); answer = rand(1, 10); a = b * answer;
         opName = 'division'; break;
     }
   }
@@ -334,7 +316,7 @@ function awardXP(amount) {
 function spawnParticles() {
   const container = $('pixel-particles');
   container.innerHTML = '';
-  const colors = ['#FFD700', '#80ff00', '#4FC3F7', '#ff6600', '#ff4444', '#ffffff'];
+  const colors = ['#FFD700', '#E91E8C', '#9B59B6', '#87CEEB', '#ffffff', '#FF69B4'];
   for (let i = 0; i < 40; i++) {
     const p = document.createElement('div');
     p.className = 'pixel-particle';
@@ -503,9 +485,9 @@ const SpellingModule = (function () {
       : 0;
     $('spell-summary-stats').innerHTML = `
       Words answered: <strong>${sessionAttempted}</strong><br>
-      Correct: <strong style="color:var(--xp-green)">${sessionCorrect}</strong><br>
+      Correct: <strong style="color:var(--mint)">${sessionCorrect}</strong><br>
       XP earned: <strong style="color:var(--gold)">${sessionXP} XP</strong><br>
-      Accuracy: <strong style="color:var(--diamond)">${acc}%</strong>
+      Accuracy: <strong style="color:var(--sky)">${acc}%</strong>
     `;
   }
 
@@ -688,7 +670,7 @@ function renderParentDashboard() {
 
   const wrongEl = $('p-spell-wrong');
   if (d.spelling.wrongWords.length === 0) {
-    wrongEl.innerHTML = '<span style="color:var(--text-dim);font-size:18px;font-family:VT323,monospace">None yet!</span>';
+    wrongEl.innerHTML = '<span style="color:var(--text-dim);font-size:18px;font-family:Nunito,sans-serif">None yet!</span>';
   } else {
     wrongEl.innerHTML = d.spelling.wrongWords
       .map(w => `<span class="wrong-word-tag">${w}</span>`)
@@ -796,7 +778,7 @@ const App = {
 
   resetProgress() {
     const confirmed = window.confirm(
-      'Are you sure you want to reset ALL of Leo\'s progress?\nThis cannot be undone!'
+      'Are you sure you want to reset ALL of Tilly\'s progress?\nThis cannot be undone!'
     );
     if (!confirmed) return;
     this.data = defaultData();
